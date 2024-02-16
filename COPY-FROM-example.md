@@ -25,3 +25,18 @@ pg copy_from h {
 ~~~
 
 The `text` example omits properly escaping the tab-separated values it sends for clarity in the example, and because the value construction rules only permit valid values that don't require escaping.  In general the values should be escaped as described on the [COPY](https://www.postgresql.org/docs/current/sql-copy.html) page.
+
+If you have a file with the table data which is already in the format required, it can be efficiently loaded using the `chan copy` command:
+
+~~~tcl
+set in [open data.csv r]
+try {
+    pg copy_from tab {
+        copy example_table (id, name) from stdin (format csv)
+    } {
+        chan copy $in $tab
+    }
+} finally {
+    close $in
+} 
+~~~
