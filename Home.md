@@ -8,7 +8,7 @@ Pgwire leverages its low-level protocol implementation to provide access to feat
 - robust [LISTEN](https://www.postgresql.org/docs/15/sql-listen.html) / [NOTIFY](https://www.postgresql.org/docs/15/sql-notify.html) support (with full asynchronous push support)
 - implicit prepared statement caching for all queries (with transparent re-prepare when a schema change invalidates a cached plan)
 - binary (native PostgreSQL format) transport of query parameters and row results (including PostgreSQL arrays)
-- [COPY FROM](https://www.postgresql.org/docs/15/sql-copy.html) support for efficient loading of bulk data (with `COPY TO` planned)
+- [COPY FROM](https://www.postgresql.org/docs/15/sql-copy.html) support for efficient loading of bulk data (with `COPY TO` planned): [[COPY FROM example]]
 - streaming of large result sets so that unlimited result set sizes can be processed in Tcl scripts without the requirement to allocate storage for all rows up-front (with transparent buffering of outer results when nesting queries)
 - supplying parameters to the startup message, so that parameters like `application_name` can be set to tag a connection for stats reporting or debugging
 - detaching from a thread and re-attaching to a different thread, allowing database connection pools to be implemented in multithreaded applications
